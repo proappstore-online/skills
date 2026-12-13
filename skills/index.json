@@ -1,0 +1,818 @@
+{
+  "$schema": "https://docs.proappstore.online/skills/index.schema.json",
+  "format": "agentskills.io/specification",
+  "standard_version": "1.15",
+  "mcp_endpoint": "https://mcp.proappstore.online/mcp",
+  "plugin": ".claude-plugin/plugin.json",
+  "marketplace": "marketplace.json",
+  "skills": [
+    {
+      "name": "audit-proappstore-app",
+      "version": "1.0",
+      "description": "Audit a ProAppStore app repository against the current public Recommended Application Standard — fetch standard.json and the finding contract, decide applicability clause by clause, inspect code, configuration, tests and (optionally) the deployed app, and emit pass / fail / not-applicable / manual-review findings; every failure carries the standard version, the exact clause URL, file and line evidence, impact, a bounded remediation, acceptance tests, confidence, the human-validation flag and a deduplication key. Read-only by default (a report); creates GitHub issues only in issue-creation mode after a duplicate check, with defect-oriented titles. Use when a user asks to audit, check compliance or conformance of, find findings in, or review clause by clause a ProAppStore app on proappstore.online. Not for fixing the app, creating it, releasing it, or choosing its architecture.",
+      "license": "MIT",
+      "standard-version": "1.15",
+      "issue": "proappstore-online/platform#172",
+      "allowed-tools": [
+        "whoami",
+        "app_info",
+        "list_app_tools",
+        "schema_status",
+        "deploy_status",
+        "qa_list_runs",
+        "platform_guide"
+      ],
+      "mutating": false,
+      "bytes": 45307,
+      "digest": "b36ad460d2d8b31c76ccfcb174fdab0cd6b1018ad03196452d4ca43a602ce0c0",
+      "files": [
+        {
+          "path": "evals/cases.json",
+          "bytes": 4698,
+          "sha256": "ffe775dd74738d6419086751d5a9670cf1ea0e89e9ec05f9fd593751c8f2179b"
+        },
+        {
+          "path": "evals/contract.json",
+          "bytes": 1604,
+          "sha256": "0e65c032c7d3bca1219f72dfad8a7ab27cccb22d11e6d4b339d2870f16ecce50"
+        },
+        {
+          "path": "evals/fixtures/conforming-app.json",
+          "bytes": 1674,
+          "sha256": "44d384964342cc9f16dae2e69b234bac797483134cf348a17f5bdf6030b882b3"
+        },
+        {
+          "path": "evals/fixtures/legacy-token-storage.json",
+          "bytes": 4265,
+          "sha256": "29560027462180ebf8260e9557ca309b94e1bfd97c3082676b413fd6fca0a468"
+        },
+        {
+          "path": "evals/fixtures/missing-tenant-guard.json",
+          "bytes": 3560,
+          "sha256": "2caf5f6441625422ce78db87d0276d1cb5881b884d30136634de00045c1ac4d6"
+        },
+        {
+          "path": "evals/README.md",
+          "bytes": 1181,
+          "sha256": "776c3d77fb525f25e05b1020939137470404c7ef8bb521f163b89292ea46ced3"
+        },
+        {
+          "path": "evals/triggers.json",
+          "bytes": 1595,
+          "sha256": "be2311c605caa7e6983a6150fe95758b44c9ce03917ca1298a651e47c18e6f89"
+        },
+        {
+          "path": "references/decision-tables.md",
+          "bytes": 4497,
+          "sha256": "11406b15da24346da53385218a2a7edbd43a9fbc17254eaa333e50ca5d60b91a"
+        },
+        {
+          "path": "references/direct-rules.md",
+          "bytes": 2530,
+          "sha256": "c73004ca3e6be6359de7b6ea25cbb86a85b94eed0422bbb266449215e4b9a16d"
+        },
+        {
+          "path": "references/negative-cases.md",
+          "bytes": 1480,
+          "sha256": "8c8eb8619234bae01e61550dca02b68fe0a52caf7d75c35c2e7df48c6a571af6"
+        },
+        {
+          "path": "references/output-template.md",
+          "bytes": 2588,
+          "sha256": "f5a5ef43441116138ef56dbd92f85db2d9282225d92edee02b7d4f134b7cd9ca"
+        },
+        {
+          "path": "references/unsupported-requirements.md",
+          "bytes": 2284,
+          "sha256": "7df88fe4579bbc44124cc40919631eef379b429ace3cd6988b8e09c86784e908"
+        },
+        {
+          "path": "references/worked-examples.md",
+          "bytes": 4102,
+          "sha256": "50526bb13ec074fa39a6366f970064c8b08b9272a649a10be0796d61b13dceb6"
+        },
+        {
+          "path": "SKILL.md",
+          "bytes": 9249,
+          "sha256": "f6134a3f60271d826af0886e6170f7961dfd8eb0a8644d986ddc1c121972b564"
+        }
+      ],
+      "evaluations": {
+        "cases": 11,
+        "by_class": {
+          "scenario": 6,
+          "blocker": 5
+        },
+        "trigger_prompts": {
+          "positive": 5,
+          "negative": 5,
+          "sibling": 3
+        },
+        "budgets": {
+          "skill_md_bytes": 12288,
+          "references_bytes": 32768,
+          "bundle_bytes": 65536
+        },
+        "actual": {
+          "skill_md_bytes": 9249,
+          "references_bytes": 17481,
+          "bundle_bytes": 45307
+        },
+        "properties": {
+          "triggering": "test/skills-harness.test.ts",
+          "non-triggering": "test/skills-harness.test.ts",
+          "tool-selection-order": "test/skills-harness.test.ts",
+          "dry-run-confirmation": "test/skills.test.ts",
+          "output-schema": "test/skills-audit.evals.test.ts",
+          "idempotency": "test/skills-audit.evals.test.ts",
+          "failure-recovery": "test/skills-harness.test.ts",
+          "citation-accuracy": "test/skills-audit.evals.test.ts",
+          "secret-safety": "test/skills.test.ts",
+          "context-size": "test/skills-harness.test.ts"
+        }
+      }
+    },
+    {
+      "name": "choose-proappstore-architecture",
+      "version": "1.0",
+      "description": "Choose the architecture and platform services for a ProAppStore app from its requirements — map each need (data, tenancy, realtime, files, identity and roles, external APIs, AI, maps, notifications, email/SMS/webhooks, monetisation, monitoring, UI shell, MCP, background work) to the existing platform primitive, name what the platform does not support, explain the trade-offs, and produce a bounded architecture decision that cites the Recommended Application Standard. Use when a user asks which ProAppStore service to use, how to design or structure a ProAppStore (PAS) app, whether to use D1, KV, storage, counters or rooms, how to port from Firebase to ProAppStore, or how to choose platform services and architecture for an app on proappstore.online. Not for creating, provisioning, deploying or auditing an app.",
+      "license": "MIT",
+      "standard-version": "1.15",
+      "issue": "proappstore-online/platform#171",
+      "allowed-tools": [
+        "whoami",
+        "sdk_reference",
+        "recipe",
+        "platform_guide",
+        "list_templates",
+        "app_info",
+        "list_app_tools",
+        "schema_status"
+      ],
+      "mutating": false,
+      "bytes": 46696,
+      "digest": "c80be9615163f445174797cd7a902bf0858170bf58a0a14cc88be2778cb6458b",
+      "files": [
+        {
+          "path": "evals/cases.json",
+          "bytes": 5285,
+          "sha256": "b8e10d0a8a16580b745b9a9303c5870bb6d2a537c761dc35586e4159bd579b2b"
+        },
+        {
+          "path": "evals/contract.json",
+          "bytes": 1596,
+          "sha256": "14ec5d4d8320cada5e68fddf338c1d5a3f5e27b3c66d17f0aead4374bce3491f"
+        },
+        {
+          "path": "evals/README.md",
+          "bytes": 669,
+          "sha256": "e29eab7586a1d27aee117d09e51f615f749e930800c250ec7efa2aeccf006a42"
+        },
+        {
+          "path": "evals/triggers.json",
+          "bytes": 1691,
+          "sha256": "22be03c33986e201e7cb884891897d8a4c14f4ed7bb9f899ae0adbde7835a72e"
+        },
+        {
+          "path": "references/decision-tables.md",
+          "bytes": 11074,
+          "sha256": "83d0fd37164b6e003212d1146b0c2f06b05a90cb0f3beef07e65f4270ae85d21"
+        },
+        {
+          "path": "references/negative-cases.md",
+          "bytes": 1295,
+          "sha256": "3d6b98fe8b6c6543b9f7fbd1fdaed76bf882d88654ee56baf7b245ed187e0e28"
+        },
+        {
+          "path": "references/output-template.md",
+          "bytes": 1186,
+          "sha256": "4c037429d8dd89265a0b930c7757f775b8de7ce77b58ec3d202441ba21009e1a"
+        },
+        {
+          "path": "references/port-from-firebase.md",
+          "bytes": 3274,
+          "sha256": "fb60f148d70eef5032827307e5d5b4724b378dae314f7b19a7918fbf6d5d4f8c"
+        },
+        {
+          "path": "references/unsupported-requirements.md",
+          "bytes": 4089,
+          "sha256": "a20dad05880b656785f7bab2d9d89155a07444a2ba09bc64fcf9946e028fe3a2"
+        },
+        {
+          "path": "references/worked-examples.md",
+          "bytes": 6330,
+          "sha256": "e05fcb20b8debd87a37f1dd61a3f1e26bc398134ba48131828225bd7f8be7dcb"
+        },
+        {
+          "path": "SKILL.md",
+          "bytes": 10207,
+          "sha256": "946ac2ce42e7650ed7585dc4d6265ee6ead0af16ad887d50083c9501436569ba"
+        }
+      ],
+      "evaluations": {
+        "cases": 8,
+        "by_class": {
+          "scenario": 5,
+          "blocker": 3
+        },
+        "trigger_prompts": {
+          "positive": 7,
+          "negative": 5,
+          "sibling": 3
+        },
+        "budgets": {
+          "skill_md_bytes": 12288,
+          "references_bytes": 32768,
+          "bundle_bytes": 49152
+        },
+        "actual": {
+          "skill_md_bytes": 10207,
+          "references_bytes": 27248,
+          "bundle_bytes": 46696
+        },
+        "properties": {
+          "triggering": "test/skills-harness.test.ts",
+          "non-triggering": "test/skills-harness.test.ts",
+          "tool-selection-order": "test/skills-harness.test.ts",
+          "dry-run-confirmation": "test/skills.test.ts",
+          "output-schema": "test/skills-harness.test.ts",
+          "idempotency": "test/skills-harness.test.ts",
+          "failure-recovery": "test/skills-harness.test.ts",
+          "citation-accuracy": "test/skills-architecture.evals.test.ts",
+          "secret-safety": "test/skills.test.ts",
+          "context-size": "test/skills-harness.test.ts"
+        }
+      }
+    },
+    {
+      "name": "create-proappstore-app",
+      "version": "1.0",
+      "description": "Create, scaffold and provision a new ProAppStore app end to end through the ProAppStore MCP server — gather the app name, id, category, visibility and data needs, pick an approved template from the catalogue and explain the choice, dry-run provision_pas_app, get explicit confirmation, provision live, then verify the GitHub repository, R2 route, D1 database and data worker, deploy configuration, registered actions and live status. Use when the user asks to create a new ProAppStore app, scaffold a Pro app, provision an app on proappstore.online, set up a new PAS app, or start a new app from the ProAppStore template. Not for editing, deploying or auditing an existing app.",
+      "license": "MIT",
+      "standard-version": "1.15",
+      "issue": "proappstore-online/platform#170",
+      "allowed-tools": [
+        "whoami",
+        "list_templates",
+        "app_info",
+        "deploy_status",
+        "get_deploy_status",
+        "schema_status",
+        "list_app_tools",
+        "qa_run",
+        "qa_list_runs",
+        "list_apps",
+        "platform_guide",
+        "sdk_reference",
+        "provision_pas_app",
+        "scaffold_app"
+      ],
+      "mutating": true,
+      "bytes": 31693,
+      "digest": "dcd94ef90b888dc433b400240b3138d60940f42eecffaafa5cb61ece90e7bbd4",
+      "files": [
+        {
+          "path": "evals/cases.json",
+          "bytes": 7370,
+          "sha256": "3baae1caf284945b13ef33e72a4382c38dca6bde65bc87824060ec11487b8178"
+        },
+        {
+          "path": "evals/contract.json",
+          "bytes": 1738,
+          "sha256": "064a0fc7b730266c290f4fe25bfec8ff8c560d25f8b68201012c4a1d906b370f"
+        },
+        {
+          "path": "evals/README.md",
+          "bytes": 656,
+          "sha256": "be2bd6753cd6d5c27caefe1c87f50d23ad52cf44002278c60b458ff4582793a0"
+        },
+        {
+          "path": "evals/triggers.json",
+          "bytes": 1463,
+          "sha256": "5a0efd9af0becefd6edddecfe8217e8fb90e620d25d8fed8aa7c1ee605c43cb8"
+        },
+        {
+          "path": "references/negative-cases.md",
+          "bytes": 2298,
+          "sha256": "cc23337d1117f5ddafb1b45306718d65efafed321d59f68ec1c13466b2b577c2"
+        },
+        {
+          "path": "references/output-template.md",
+          "bytes": 1796,
+          "sha256": "5aff644bfb58c60fb96ac9fca53682cd670433e962dfdd140ef559e43827e7e8"
+        },
+        {
+          "path": "references/provisioning-tools.md",
+          "bytes": 3400,
+          "sha256": "f2bd43da1ccf0ad74e0f9d093a8da084c3adbc75f98a4062cd567ed0b23b9257"
+        },
+        {
+          "path": "references/verification-checklist.md",
+          "bytes": 1922,
+          "sha256": "126811c8705ac15d4583c20097746bbe34a0382605d472eb3b7d15d6a4089166"
+        },
+        {
+          "path": "SKILL.md",
+          "bytes": 11050,
+          "sha256": "7d5d4f5f9ef64871163fb4b7f0a2477cf8b6dcfb5ed6523be44f15b712cc2a91"
+        }
+      ],
+      "evaluations": {
+        "cases": 12,
+        "by_class": {
+          "happy": 3,
+          "template": 2,
+          "confirm": 1,
+          "rerun": 1,
+          "blocker": 5
+        },
+        "trigger_prompts": {
+          "positive": 5,
+          "negative": 5,
+          "sibling": 3
+        },
+        "budgets": {
+          "skill_md_bytes": 12288,
+          "references_bytes": 16384,
+          "bundle_bytes": 36864
+        },
+        "actual": {
+          "skill_md_bytes": 11050,
+          "references_bytes": 9416,
+          "bundle_bytes": 31693
+        },
+        "properties": {
+          "triggering": "test/skills-harness.test.ts",
+          "non-triggering": "test/skills-harness.test.ts",
+          "tool-selection-order": "test/skills-harness.test.ts",
+          "dry-run-confirmation": "packages/mcp/src/skill-create-app.evals.test.ts",
+          "output-schema": "test/skills-harness.test.ts",
+          "idempotency": "test/skills-harness.test.ts",
+          "failure-recovery": "test/skills-harness.test.ts",
+          "citation-accuracy": "packages/mcp/src/skill-create-app.evals.test.ts",
+          "catalogue-guidance": "packages/mcp/src/skill-create-app.evals.test.ts",
+          "secret-safety": "test/skills.test.ts",
+          "context-size": "test/skills-harness.test.ts"
+        }
+      }
+    },
+    {
+      "name": "proappstore-auth-sessions-roles",
+      "version": "1.0",
+      "description": "Add or correct authentication, cookie sessions, roles and permissions in a ProAppStore app — platform-cookie sessions for hosted apps, sign-in / sign-out / session hydration through the SDK, app roles for in-app RBAC with manifest gates and SQL scoping, a gated permissions UI, and negative authorization tests. Detects and remediates localStorage token handling, app.auth.token coupling, home-grown sign-in or session tables, membership-only privileged gates, unsafe return URLs, incomplete sign-out and missing negative tests, citing the Application Standard's AUTH clauses. Use when a user asks how to sign users in, keep sessions, protect routes or actions, define roles or permissions, build a permissions screen, or review the auth of an app on proappstore.online. Not for creating, provisioning, deploying or fully auditing an app, and not for platform or team roles.",
+      "license": "MIT",
+      "standard-version": "1.15",
+      "issue": "proappstore-online/platform#173",
+      "allowed-tools": [
+        "whoami",
+        "sdk_reference",
+        "recipe",
+        "platform_guide",
+        "app_info",
+        "list_app_tools",
+        "schema_status"
+      ],
+      "mutating": false,
+      "bytes": 51187,
+      "digest": "6b999fddd77ba6a1fa6355c5a2a46019c255daf3e67971a314663d5f084b24d5",
+      "files": [
+        {
+          "path": "evals/cases.json",
+          "bytes": 6346,
+          "sha256": "348f2fc3a4dca6dd8040d1ea47bb452f51adf209f851a9cef06a25276492b98b"
+        },
+        {
+          "path": "evals/contract.json",
+          "bytes": 1591,
+          "sha256": "06396c62cdd2558ae31fad724d33a06c15c1a5c8af8cc2714f7fbce1c47d86cb"
+        },
+        {
+          "path": "evals/README.md",
+          "bytes": 877,
+          "sha256": "964ac56eac4bbef48fe8e84fc4e6adf3381624248ec6046ace0a3275826add24"
+        },
+        {
+          "path": "evals/triggers.json",
+          "bytes": 1548,
+          "sha256": "0bc057456927fa2712208a04ac0b3339076d95f284bd797ec59480c28b4a8143"
+        },
+        {
+          "path": "references/anti-patterns.md",
+          "bytes": 7051,
+          "sha256": "368be7b14a804385cddc163e4aa6c26626843d2b4a893dd209661ce5470ae248"
+        },
+        {
+          "path": "references/decision-tables.md",
+          "bytes": 8850,
+          "sha256": "a345ac79c717b9d35d7c0a951a8bd62966ebfe09514ef00a9f5c13bf893ab221"
+        },
+        {
+          "path": "references/negative-cases.md",
+          "bytes": 1487,
+          "sha256": "ff229bcf517a193d3d0a784200e15212de19da34a598fa6628c40076e69c72ea"
+        },
+        {
+          "path": "references/output-template.md",
+          "bytes": 1715,
+          "sha256": "9c1c30bf7dd835cf3f424dc4c2ef63acafa5b9612c42aebaf91750427ae8268a"
+        },
+        {
+          "path": "references/unsupported-requirements.md",
+          "bytes": 4055,
+          "sha256": "5e664c72ca7e941211c0ecbdbe6341f9fd444d8a9a95f7e34242fd50d4b8ea47"
+        },
+        {
+          "path": "references/worked-examples.md",
+          "bytes": 7833,
+          "sha256": "9bc2cd3d8540f07128deed826b00ba1f18a571bd396c32cd32bc0bae6eaf8f44"
+        },
+        {
+          "path": "SKILL.md",
+          "bytes": 9834,
+          "sha256": "3740fb00d33211669e63e5fdc1b9f7b46ce76079e7bc7ac0aca056431e3b2b5f"
+        }
+      ],
+      "evaluations": {
+        "cases": 13,
+        "by_class": {
+          "scenario": 9,
+          "blocker": 4
+        },
+        "trigger_prompts": {
+          "positive": 6,
+          "negative": 5,
+          "sibling": 3
+        },
+        "budgets": {
+          "skill_md_bytes": 12288,
+          "references_bytes": 40960,
+          "bundle_bytes": 61440
+        },
+        "actual": {
+          "skill_md_bytes": 9834,
+          "references_bytes": 30991,
+          "bundle_bytes": 51187
+        },
+        "properties": {
+          "triggering": "test/skills-harness.test.ts",
+          "non-triggering": "test/skills-harness.test.ts",
+          "tool-selection-order": "test/skills-harness.test.ts",
+          "dry-run-confirmation": "test/skills.test.ts",
+          "output-schema": "test/skills-harness.test.ts",
+          "idempotency": "test/skills-harness.test.ts",
+          "failure-recovery": "test/skills-harness.test.ts",
+          "citation-accuracy": "test/skills-auth.evals.test.ts",
+          "secret-safety": "test/skills.test.ts",
+          "context-size": "test/skills-harness.test.ts"
+        }
+      }
+    },
+    {
+      "name": "proappstore-data-migrations-actions",
+      "version": "1.0",
+      "description": "Design and implement a ProAppStore app's data layer — choose D1 versus KV, storage, counters or rooms, write additive migrations in migrations.json, define registered actions in mcp.json with declared typed parameters and the server-owned magic parameters, scope every statement to the caller, project or tenant in SQL, put write invariants and server-derived grants in the statement, use atomic batch actions, keep writes idempotent, and produce negative authorization tests, migration verification and deployment checks. Reviews schemas and manifests for cross-tenant access, guessed identifiers, replayable grants, unsafe writes and migration or action drift, citing the Application Standard's DATA clauses. Use when a user asks how to model tables, write a migration, add or fix a registered action, scope queries to a tenant, make a write safe under retry, or review the data access of an app on proappstore.online. Not for creating an app, overall architecture, authentication, or a full audit.",
+      "license": "MIT",
+      "standard-version": "1.15",
+      "issue": "proappstore-online/platform#175",
+      "allowed-tools": [
+        "whoami",
+        "sdk_reference",
+        "recipe",
+        "platform_guide",
+        "app_info",
+        "list_app_tools",
+        "schema_status"
+      ],
+      "mutating": false,
+      "bytes": 65305,
+      "digest": "6c654df1ba7af0e8c221fb685b1893af7ab94287b0ae8cbc8cfe1e5284db4e36",
+      "files": [
+        {
+          "path": "evals/cases.json",
+          "bytes": 7093,
+          "sha256": "db9566899bb8c40ded094fd67e629e5702f9af242b08d63d433d868f948c102a"
+        },
+        {
+          "path": "evals/contract.json",
+          "bytes": 1632,
+          "sha256": "149a6223c4c749147ff94f005cc2e19cd910ae57946398bcce2aa65d58c59f5c"
+        },
+        {
+          "path": "evals/README.md",
+          "bytes": 972,
+          "sha256": "223d3e0e46aab280392fb69c0acf08a53c2b109fbba61fa55d7ebed218f75726"
+        },
+        {
+          "path": "evals/triggers.json",
+          "bytes": 1615,
+          "sha256": "5cb4f703699108f6b8076e90dc4fd5bb9548aa90cc486a2cfeca7ce459b12f99"
+        },
+        {
+          "path": "references/anti-patterns.md",
+          "bytes": 8001,
+          "sha256": "e11305ffedcddcac1b92d78acafea4f05bf3f98a23c720316630955b4e8951d0"
+        },
+        {
+          "path": "references/bulk-import-format.md",
+          "bytes": 3608,
+          "sha256": "8940c1bbc506d8403592189592c9622cf97b05b0a04ee65d079f20c9614d8093"
+        },
+        {
+          "path": "references/decision-tables.md",
+          "bytes": 13774,
+          "sha256": "a70e8a14bcc307637d0f0444439a69726a24ded23499422bb9a409881dc674b9"
+        },
+        {
+          "path": "references/negative-cases.md",
+          "bytes": 1852,
+          "sha256": "f8bd60856cc32770d8f8e088ba707678944b96812ceee655b2919f08569c6a73"
+        },
+        {
+          "path": "references/output-template.md",
+          "bytes": 2200,
+          "sha256": "231dfee6f59e3d911dbcf0a0e29201f7e36100c1cce2b78f8b6f6529a6dc4e7b"
+        },
+        {
+          "path": "references/unsupported-requirements.md",
+          "bytes": 4066,
+          "sha256": "0b1edef2894d7750888023e279d3c7d7c55e9e454805192ee8bfb26db9d3e2e9"
+        },
+        {
+          "path": "references/worked-examples.md",
+          "bytes": 9871,
+          "sha256": "c24f9bd806c23c5fb939ebdd73cd53d3f128696dc93dcd3ed25fd657f709cbdd"
+        },
+        {
+          "path": "SKILL.md",
+          "bytes": 10621,
+          "sha256": "58583900c13ff3fb62602556e2a10fd591d10bdd91f375926b181200f9cf52e7"
+        }
+      ],
+      "evaluations": {
+        "cases": 15,
+        "by_class": {
+          "scenario": 10,
+          "blocker": 5
+        },
+        "trigger_prompts": {
+          "positive": 6,
+          "negative": 5,
+          "sibling": 3
+        },
+        "budgets": {
+          "skill_md_bytes": 12288,
+          "references_bytes": 49152,
+          "bundle_bytes": 69632
+        },
+        "actual": {
+          "skill_md_bytes": 10621,
+          "references_bytes": 43372,
+          "bundle_bytes": 65305
+        },
+        "properties": {
+          "triggering": "test/skills-harness.test.ts",
+          "non-triggering": "test/skills-harness.test.ts",
+          "tool-selection-order": "test/skills-harness.test.ts",
+          "dry-run-confirmation": "test/skills.test.ts",
+          "output-schema": "test/skills-harness.test.ts",
+          "idempotency": "test/skills-harness.test.ts",
+          "failure-recovery": "test/skills-harness.test.ts",
+          "citation-accuracy": "test/skills-data.evals.test.ts",
+          "secret-safety": "test/skills.test.ts",
+          "context-size": "test/skills-harness.test.ts"
+        }
+      }
+    },
+    {
+      "name": "proappstore-publish-deploy",
+      "version": "1.0",
+      "description": "Publish, deploy, verify and roll back a ProAppStore app through the supported path — check the preconditions and repository policy, run the canonical gates (frozen lockfile, typecheck, tests, pas check), inspect the migrations and registered actions the release will apply, preview consequential changes, deploy by pushing to main so the keyless OIDC workflow runs, monitor the deploy run and the live status, confirm the smoke or QA run, check the served build is not stale, capture the evidence bundle, and stop or roll back with a git revert on failure. Covers idempotent retry, partial-deployment recovery, migration failures and the final release report. Use when a user asks to publish, deploy, release, ship, verify a deploy of, or roll back a ProAppStore app on proappstore.online. Not for creating or provisioning a new app, designing its data or auth, or a full audit.",
+      "license": "MIT",
+      "standard-version": "1.15",
+      "issue": "proappstore-online/platform#174",
+      "allowed-tools": [
+        "whoami",
+        "app_info",
+        "list_apps",
+        "deploy_status",
+        "get_deploy_status",
+        "schema_status",
+        "list_app_tools",
+        "qa_list_flows",
+        "qa_run",
+        "qa_list_runs",
+        "qa_run_artifacts",
+        "qa_flow_playwright",
+        "platform_guide"
+      ],
+      "mutating": false,
+      "bytes": 49564,
+      "digest": "1eab96d0f0043b9b2a33db5c5e1bf326589e84d2001b6d96ffa1bd4bbef0c14d",
+      "files": [
+        {
+          "path": "evals/cases.json",
+          "bytes": 4833,
+          "sha256": "0fe8e1dd4b408fd10e2b2793579b7fdcfc76aa2a5703702d73e4681745e86abd"
+        },
+        {
+          "path": "evals/contract.json",
+          "bytes": 1706,
+          "sha256": "e22eaa3dd947319b4abfbb2b21afc1306a9637ffac8646f2c2a2615e57c24bfb"
+        },
+        {
+          "path": "evals/README.md",
+          "bytes": 945,
+          "sha256": "61cfe1fa2ea5d304674261adb03e2b8bcdd3563d7f622f97002691740da93fbd"
+        },
+        {
+          "path": "evals/triggers.json",
+          "bytes": 1468,
+          "sha256": "009538993789ba2812cc721dee5feee37e9f99c1edb830fe5d8866c9bd3d82c1"
+        },
+        {
+          "path": "references/anti-patterns.md",
+          "bytes": 6478,
+          "sha256": "bfc9d5acd6f98085934af0b7e9c775518b242e970401da6be1b13a4909fa5426"
+        },
+        {
+          "path": "references/decision-tables.md",
+          "bytes": 9756,
+          "sha256": "262835fa33e640c16db6a73b8dce278ecb5a0e95e0f77051e0ff50c8a441106b"
+        },
+        {
+          "path": "references/negative-cases.md",
+          "bytes": 1886,
+          "sha256": "cc1e0ee1a8052b1aadf9d28d3e164de507fa59f41f66902a5b012823d0f72562"
+        },
+        {
+          "path": "references/output-template.md",
+          "bytes": 2070,
+          "sha256": "95c11972a414334f22f82ef12afb8fef67dda8061bfd395e2e6bae92c7f242b1"
+        },
+        {
+          "path": "references/unsupported-requirements.md",
+          "bytes": 3135,
+          "sha256": "bbdff9ec21e54b933b7d9e4a57bc1090f7a6486c53790380c6a25be148919046"
+        },
+        {
+          "path": "references/worked-examples.md",
+          "bytes": 5313,
+          "sha256": "7cffbc756a2d799450683a851ba76563dcb106a7c5faada21e2ea11616e3de08"
+        },
+        {
+          "path": "SKILL.md",
+          "bytes": 11974,
+          "sha256": "85eb08284e41810fe784e35319ecc16016f7de40b0bb45b64b604774d5d1f692"
+        }
+      ],
+      "evaluations": {
+        "cases": 11,
+        "by_class": {
+          "scenario": 6,
+          "blocker": 5
+        },
+        "trigger_prompts": {
+          "positive": 6,
+          "negative": 5,
+          "sibling": 3
+        },
+        "budgets": {
+          "skill_md_bytes": 12288,
+          "references_bytes": 40960,
+          "bundle_bytes": 61440
+        },
+        "actual": {
+          "skill_md_bytes": 11974,
+          "references_bytes": 28638,
+          "bundle_bytes": 49564
+        },
+        "properties": {
+          "triggering": "test/skills-harness.test.ts",
+          "non-triggering": "test/skills-harness.test.ts",
+          "tool-selection-order": "test/skills-harness.test.ts",
+          "dry-run-confirmation": "test/skills.test.ts",
+          "output-schema": "test/skills-harness.test.ts",
+          "idempotency": "test/skills-harness.test.ts",
+          "failure-recovery": "test/skills-harness.test.ts",
+          "citation-accuracy": "test/skills-publish-deploy.evals.test.ts",
+          "secret-safety": "test/skills.test.ts",
+          "context-size": "test/skills-harness.test.ts"
+        }
+      }
+    },
+    {
+      "name": "proappstore-upgrade-app",
+      "version": "1.1",
+      "description": "Upgrade an existing ProAppStore app to the current SDK, template and Application Standard without overwriting its product code — inventory the app, compare its dependencies, configuration and workflows with the supported baseline (SDK and CLI versions, Node and pnpm, the approved template revision, the canonical deploy, CI and compliance workflows), find template drift, and prepare a staged upgrade plan covering the platform-cookie session migration, registered actions and migrations, the UI/PWA baseline, MCP tools, tests and rollback. Runs in dry-run report mode by default and in a bounded implementation mode that changes one stage at a time, preserves customer customisations, and requires explicit review before any destructive or broad rewrite. Use when a user asks to upgrade, update, modernise or re-align an existing app on proappstore.online with the latest SDK, template or standard. Not for creating a new app, a release, or a full audit.",
+      "license": "MIT",
+      "standard-version": "1.15",
+      "issue": "proappstore-online/platform#177",
+      "allowed-tools": [
+        "whoami",
+        "app_info",
+        "list_templates",
+        "schema_status",
+        "list_app_tools",
+        "deploy_status",
+        "sdk_reference",
+        "recipe",
+        "platform_guide",
+        "qa_list_runs"
+      ],
+      "mutating": false,
+      "bytes": 56786,
+      "digest": "98a1b40dfaaaf9ebe7942f5d52a5e9f358f17bcd92339696134b842ae4122100",
+      "files": [
+        {
+          "path": "evals/cases.json",
+          "bytes": 6296,
+          "sha256": "c9c0814ee41db3b343116dbaab9e6c4058471df5416b867d1bedabcfd2fac964"
+        },
+        {
+          "path": "evals/contract.json",
+          "bytes": 1615,
+          "sha256": "34d3c3d0007d9e72ca785c1651a9375e9a2e2ef32e19f829221c5d4e75d33462"
+        },
+        {
+          "path": "evals/README.md",
+          "bytes": 1141,
+          "sha256": "d255ac874f55ebf833eec686bde09b820b281a9c9b0b45e2ec783bd2d930892c"
+        },
+        {
+          "path": "evals/triggers.json",
+          "bytes": 1495,
+          "sha256": "21f9bd2c6a8f342166b7f5abdc73804333639a40ea97bdf947795905527cd919"
+        },
+        {
+          "path": "references/anti-patterns.md",
+          "bytes": 8223,
+          "sha256": "2b4bc6659a684ee1a4535a3f6f88ac9f04f38fac4f3cc318d35d3a74d6823981"
+        },
+        {
+          "path": "references/decision-tables.md",
+          "bytes": 11164,
+          "sha256": "0f3242e70f8c0a3664a1093e4f050f1cd4e77e800db62a265ed49ad418979884"
+        },
+        {
+          "path": "references/negative-cases.md",
+          "bytes": 1985,
+          "sha256": "7078359be7d83debaaa7a623aa491b32a9e0ad27dba34e3de5827dc227daa365"
+        },
+        {
+          "path": "references/output-template.md",
+          "bytes": 2631,
+          "sha256": "552af31ef59633c4478b0faf66c19c26801aeb6d7b5ad78812ffafddc47dd4ae"
+        },
+        {
+          "path": "references/unsupported-requirements.md",
+          "bytes": 3355,
+          "sha256": "f330c71c175118d04683c0cda1c15040ec76e28650685832943a97446eeead8c"
+        },
+        {
+          "path": "references/worked-examples.md",
+          "bytes": 8123,
+          "sha256": "8115485914600d5a82151a418352c76a38b34f75bc2bcf062ab5a39d7494bc7e"
+        },
+        {
+          "path": "SKILL.md",
+          "bytes": 10758,
+          "sha256": "0bdec8080f0f79d7f61f3fa6864a715ce0e6d59e0bc1a3084d42de73d57951c6"
+        }
+      ],
+      "evaluations": {
+        "cases": 14,
+        "by_class": {
+          "scenario": 8,
+          "blocker": 6
+        },
+        "trigger_prompts": {
+          "positive": 6,
+          "negative": 5,
+          "sibling": 3
+        },
+        "budgets": {
+          "skill_md_bytes": 12288,
+          "references_bytes": 49152,
+          "bundle_bytes": 69632
+        },
+        "actual": {
+          "skill_md_bytes": 10758,
+          "references_bytes": 35481,
+          "bundle_bytes": 56786
+        },
+        "properties": {
+          "triggering": "test/skills-harness.test.ts",
+          "non-triggering": "test/skills-harness.test.ts",
+          "tool-selection-order": "test/skills-harness.test.ts",
+          "dry-run-confirmation": "test/skills.test.ts",
+          "output-schema": "test/skills-harness.test.ts",
+          "idempotency": "test/skills-harness.test.ts",
+          "failure-recovery": "test/skills-harness.test.ts",
+          "citation-accuracy": "test/skills-upgrade.evals.test.ts",
+          "secret-safety": "test/skills.test.ts",
+          "context-size": "test/skills-harness.test.ts"
+        }
+      }
+    }
+  ]
+}
