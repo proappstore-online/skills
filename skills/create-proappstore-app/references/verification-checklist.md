@@ -6,8 +6,8 @@ decided it. Never mark an item passed without a tool result.
 
 | # | Item | Tool | Passed when |
 |---|---|---|---|
-| 1 | GitHub repository | `provision_pas_app` result; `app_info` | `+ GitHub repo: created …` or `~ … already exists`; `app_info` shows the repo URL |
-| 2 | Template provenance | `provision_pas_app` result | `+ Template revision: <template>@<sha>` (an `~ … could not resolve` line is a **pending** with a note, not a failure) |
+| 1 | GitHub repository | `provisioning_status`; `app_info` | step `repo_created` is `+` or `~ … already existed`; `app_info` shows the repo URL |
+| 2 | Template provenance | `provisioning_status` | `+ template_revision: <template>@<sha>` (a `~ … recorded as unknown` line is a **pending** with a note, not a failure) |
 | 3 | R2 route | `/v1/provision` step `route` | status `ok` (or `skip` when re-provisioning an existing route) |
 | 4 | D1 database | step `create_d1` | `ok` or `skip … already exists` |
 | 5 | Data worker | step `deploy_worker` | `ok`; `app_info` shows `data-<id>.proappstore.online` |

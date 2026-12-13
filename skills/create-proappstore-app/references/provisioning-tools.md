@@ -25,15 +25,18 @@ the R2 deploy variables; replace `APPNAME` placeholders (one commit); resolve
 and report the **template revision** actually copied; call
 `POST /v1/provision` with `template` + `templateRev`; verify.
 
-Result lines to look for:
+The live call returns a receipt at once and the run continues in the background.
+Poll `provisioning_status` until `completed` or `failed`.
+
+Receipt steps to look for:
 
 ```
-+ GitHub repo: created <org>/<id> from <org>/template-app
-~ GitHub repo: <org>/<id> already exists                      (rerun, owned)
-+ Template revision: template-app@<12 hex>
-~ Template revision: could not resolve …                       (recorded as unknown — never invented)
-PAS app provisioned: **<name>** (<id>)                          (or "…finished with issues")
-  route / create_d1 / deploy_worker / record_app / compliance / template steps
+Provisioning status: completed                                 (or pending / failed)
++ repo_created: <org>/<id> created from <org>/template-app
+~ repo_created: <org>/<id> already existed …                   (rerun, owned)
++ template_revision: template-app@<sha>
+~ template_revision: recorded as unknown                       (never invented)
+  compliance / r2_deploy / create_d1 / deploy_worker / record_app / host steps
 ```
 
 ## `scaffold_app` (legacy)

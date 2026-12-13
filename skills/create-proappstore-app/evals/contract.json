@@ -16,6 +16,7 @@
     "platform_guide",
     "sdk_reference",
     "provision_pas_app",
+    "provisioning_status",
     "scaffold_app"
   ],
   "rules": {

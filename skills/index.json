@@ -265,11 +265,12 @@
         "platform_guide",
         "sdk_reference",
         "provision_pas_app",
+        "provisioning_status",
         "scaffold_app"
       ],
       "mutating": true,
-      "bytes": 31693,
-      "digest": "67c3098a596c5a2be7e64859d1d7f8b4eb95dd8173b1f514e0e0f2c1f11907a9",
+      "bytes": 32029,
+      "digest": "183508d5b2b2b9912381b35718100a0fef4725b207ccb286cb335c8b064a375f",
       "files": [
         {
           "path": "evals/cases.json",
@@ -278,8 +279,8 @@
         },
         {
           "path": "evals/contract.json",
-          "bytes": 1738,
-          "sha256": "064a0fc7b730266c290f4fe25bfec8ff8c560d25f8b68201012c4a1d906b370f"
+          "bytes": 1765,
+          "sha256": "6775a2b13138260ae49ae3b2a4a5e686a6fe28f6db0bb432c1712079cd82dc45"
         },
         {
           "path": "evals/README.md",
@@ -303,18 +304,18 @@
         },
         {
           "path": "references/provisioning-tools.md",
-          "bytes": 3400,
-          "sha256": "f2bd43da1ccf0ad74e0f9d093a8da084c3adbc75f98a4062cd567ed0b23b9257"
+          "bytes": 3506,
+          "sha256": "0e91daeeded0293b1848b3bb32dde337f309ff0c75e06a6acc0edf427347ac75"
         },
         {
           "path": "references/verification-checklist.md",
-          "bytes": 1922,
-          "sha256": "126811c8705ac15d4583c20097746bbe34a0382605d472eb3b7d15d6a4089166"
+          "bytes": 1912,
+          "sha256": "08514ce4fe4735b958764bb08fabb9633edc25542c9a6ee4895bf12650aeafdd"
         },
         {
           "path": "SKILL.md",
-          "bytes": 11050,
-          "sha256": "91236ceb34f0cfbdfda0a79bcf24c7264aec817bb6997db3e1f644c0b2c0a992"
+          "bytes": 11263,
+          "sha256": "7084e8b52cc05d9e7aacd5ab097fa3ed9ca921a4e69183fdb363319ff32fe95d"
         }
       ],
       "evaluations": {
@@ -337,9 +338,9 @@
           "bundle_bytes": 36864
         },
         "actual": {
-          "skill_md_bytes": 11050,
-          "references_bytes": 9416,
-          "bundle_bytes": 31693
+          "skill_md_bytes": 11263,
+          "references_bytes": 9512,
+          "bundle_bytes": 32029
         },
         "properties": {
           "triggering": "test/skills-harness.test.ts",

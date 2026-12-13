@@ -10,7 +10,7 @@ metadata:
   standard-version: "1.16"
   issue: proappstore-online/platform#170
   triggers: create, scaffold, provision, new ProAppStore app
-allowed-tools: whoami list_templates app_info deploy_status get_deploy_status schema_status list_app_tools qa_run qa_list_runs list_apps platform_guide sdk_reference provision_pas_app scaffold_app
+allowed-tools: whoami list_templates app_info deploy_status get_deploy_status schema_status list_app_tools qa_run qa_list_runs list_apps platform_guide sdk_reference provision_pas_app provisioning_status scaffold_app
 ---
 
 # Create and provision a new ProAppStore app
@@ -106,7 +106,10 @@ live infrastructure now. Only an explicit yes continues.
 ### 6. Provision live
 
 Call `provision_pas_app` again with the same inputs plus `confirm: true` and
-`verify: true`. Keep the full step list from the result; it is the evidence.
+`verify: true`. It answers with a receipt and runs in the background: call
+`provisioning_status` about every 15 seconds until the status is `completed` or
+`failed`. Keep its full step list; it is the evidence. Never report the app as
+created while the status is `pending`.
 
 ### 7. Verify
 
@@ -123,8 +126,8 @@ post-deploy smoke once a flow exists. Record each item as passed, pending
 ### 8. Report
 
 Render [references/output-template.md](references/output-template.md): what
-was created, the template and **copied revision** (the `Template revision:`
-step), verification results, the day-one follow-ups from the template's known
+was created, the template and **copied revision** (the template
+revision step), verification results, the day-one follow-ups from the template's known
 deviations, the build hand-off (below), and any blockers.
 Do not call `publish_app`; storefront listing is a separate decision the user
 makes later.
