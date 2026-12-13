@@ -1,7 +1,7 @@
 {
   "$schema": "https://docs.proappstore.online/skills/index.schema.json",
   "format": "agentskills.io/specification",
-  "standard_version": "1.15",
+  "standard_version": "1.16",
   "mcp_endpoint": "https://mcp.proappstore.online/mcp",
   "plugin": ".claude-plugin/plugin.json",
   "marketplace": "marketplace.json",
@@ -11,7 +11,7 @@
       "version": "1.0",
       "description": "Audit a ProAppStore app repository against the current public Recommended Application Standard — fetch standard.json and the finding contract, decide applicability clause by clause, inspect code, configuration, tests and (optionally) the deployed app, and emit pass / fail / not-applicable / manual-review findings; every failure carries the standard version, the exact clause URL, file and line evidence, impact, a bounded remediation, acceptance tests, confidence, the human-validation flag and a deduplication key. Read-only by default (a report); creates GitHub issues only in issue-creation mode after a duplicate check, with defect-oriented titles. Use when a user asks to audit, check compliance or conformance of, find findings in, or review clause by clause a ProAppStore app on proappstore.online. Not for fixing the app, creating it, releasing it, or choosing its architecture.",
       "license": "MIT",
-      "standard-version": "1.15",
+      "standard-version": "1.16",
       "issue": "proappstore-online/platform#172",
       "allowed-tools": [
         "whoami",
@@ -24,7 +24,7 @@
       ],
       "mutating": false,
       "bytes": 45307,
-      "digest": "b36ad460d2d8b31c76ccfcb174fdab0cd6b1018ad03196452d4ca43a602ce0c0",
+      "digest": "0216eb7af9d887bad1f0611dad5f0342faca5d6bfdea38492652e1ffb8054eda",
       "files": [
         {
           "path": "evals/cases.json",
@@ -94,7 +94,7 @@
         {
           "path": "SKILL.md",
           "bytes": 9249,
-          "sha256": "f6134a3f60271d826af0886e6170f7961dfd8eb0a8644d986ddc1c121972b564"
+          "sha256": "2b506cd6e4842ef2aad409f813b205b21dc1374543ab57794b8fb317c2ef2dbf"
         }
       ],
       "evaluations": {
@@ -137,7 +137,7 @@
       "version": "1.0",
       "description": "Choose the architecture and platform services for a ProAppStore app from its requirements — map each need (data, tenancy, realtime, files, identity and roles, external APIs, AI, maps, notifications, email/SMS/webhooks, monetisation, monitoring, UI shell, MCP, background work) to the existing platform primitive, name what the platform does not support, explain the trade-offs, and produce a bounded architecture decision that cites the Recommended Application Standard. Use when a user asks which ProAppStore service to use, how to design or structure a ProAppStore (PAS) app, whether to use D1, KV, storage, counters or rooms, how to port from Firebase to ProAppStore, or how to choose platform services and architecture for an app on proappstore.online. Not for creating, provisioning, deploying or auditing an app.",
       "license": "MIT",
-      "standard-version": "1.15",
+      "standard-version": "1.16",
       "issue": "proappstore-online/platform#171",
       "allowed-tools": [
         "whoami",
@@ -150,8 +150,8 @@
         "schema_status"
       ],
       "mutating": false,
-      "bytes": 46817,
-      "digest": "c268d39cd324ea82018c5075f7c570996afa8d40e4e711140b1d987eb136a7fe",
+      "bytes": 46853,
+      "digest": "c2c94d3d6e1134b3bd840490e5075efe9961a1411b492cf84802d4f8b461d2c6",
       "files": [
         {
           "path": "evals/cases.json",
@@ -186,7 +186,7 @@
         {
           "path": "references/output-template.md",
           "bytes": 1186,
-          "sha256": "4c037429d8dd89265a0b930c7757f775b8de7ce77b58ec3d202441ba21009e1a"
+          "sha256": "c0f57cbd268fab7cb9cc3beb02ece1a0a829f63b21ad2b36945cfff26df0826b"
         },
         {
           "path": "references/port-from-firebase.md",
@@ -205,8 +205,8 @@
         },
         {
           "path": "SKILL.md",
-          "bytes": 10293,
-          "sha256": "736a0d4a18e6e8abc6ef9373de723e8980ba762ce03df83c717e8ba36da5ef41"
+          "bytes": 10329,
+          "sha256": "813f8b34d3baafb9ba88878d679b2a15042a4a091a751d83a7b9bc76a236e5ee"
         }
       ],
       "evaluations": {
@@ -226,9 +226,9 @@
           "bundle_bytes": 49152
         },
         "actual": {
-          "skill_md_bytes": 10293,
+          "skill_md_bytes": 10329,
           "references_bytes": 27283,
-          "bundle_bytes": 46817
+          "bundle_bytes": 46853
         },
         "properties": {
           "triggering": "test/skills-harness.test.ts",
@@ -249,7 +249,7 @@
       "version": "1.0",
       "description": "Create, scaffold and provision a new ProAppStore app end to end through the ProAppStore MCP server — gather the app name, id, category, visibility and data needs, pick an approved template from the catalogue and explain the choice, dry-run provision_pas_app, get explicit confirmation, provision live, then verify the GitHub repository, R2 route, D1 database and data worker, deploy configuration, registered actions and live status. Use when the user asks to create a new ProAppStore app, scaffold a Pro app, provision an app on proappstore.online, set up a new PAS app, or start a new app from the ProAppStore template. Not for editing, deploying or auditing an existing app.",
       "license": "MIT",
-      "standard-version": "1.15",
+      "standard-version": "1.16",
       "issue": "proappstore-online/platform#170",
       "allowed-tools": [
         "whoami",
@@ -269,7 +269,7 @@
       ],
       "mutating": true,
       "bytes": 31693,
-      "digest": "dcd94ef90b888dc433b400240b3138d60940f42eecffaafa5cb61ece90e7bbd4",
+      "digest": "67c3098a596c5a2be7e64859d1d7f8b4eb95dd8173b1f514e0e0f2c1f11907a9",
       "files": [
         {
           "path": "evals/cases.json",
@@ -299,7 +299,7 @@
         {
           "path": "references/output-template.md",
           "bytes": 1796,
-          "sha256": "5aff644bfb58c60fb96ac9fca53682cd670433e962dfdd140ef559e43827e7e8"
+          "sha256": "741ab7e3c03242bb1338bd39d8b6040838128fa3ef94ea9463c1350257587483"
         },
         {
           "path": "references/provisioning-tools.md",
@@ -314,7 +314,7 @@
         {
           "path": "SKILL.md",
           "bytes": 11050,
-          "sha256": "7d5d4f5f9ef64871163fb4b7f0a2477cf8b6dcfb5ed6523be44f15b712cc2a91"
+          "sha256": "91236ceb34f0cfbdfda0a79bcf24c7264aec817bb6997db3e1f644c0b2c0a992"
         }
       ],
       "evaluations": {
@@ -361,7 +361,7 @@
       "version": "1.0",
       "description": "Add or correct authentication, cookie sessions, roles and permissions in a ProAppStore app — platform-cookie sessions for hosted apps, sign-in / sign-out / session hydration through the SDK, app roles for in-app RBAC with manifest gates and SQL scoping, a gated permissions UI, and negative authorization tests. Detects and remediates localStorage token handling, app.auth.token coupling, home-grown sign-in or session tables, membership-only privileged gates, unsafe return URLs, incomplete sign-out and missing negative tests, citing the Application Standard's AUTH clauses. Use when a user asks how to sign users in, keep sessions, protect routes or actions, define roles or permissions, build a permissions screen, or review the auth of an app on proappstore.online. Not for creating, provisioning, deploying or fully auditing an app, and not for platform or team roles.",
       "license": "MIT",
-      "standard-version": "1.15",
+      "standard-version": "1.16",
       "issue": "proappstore-online/platform#173",
       "allowed-tools": [
         "whoami",
@@ -374,7 +374,7 @@
       ],
       "mutating": false,
       "bytes": 51187,
-      "digest": "6b999fddd77ba6a1fa6355c5a2a46019c255daf3e67971a314663d5f084b24d5",
+      "digest": "30f13dfc7f53f11aa4d0453a4290b9b503909fde558916db3fe7711d40986d00",
       "files": [
         {
           "path": "evals/cases.json",
@@ -414,7 +414,7 @@
         {
           "path": "references/output-template.md",
           "bytes": 1715,
-          "sha256": "9c1c30bf7dd835cf3f424dc4c2ef63acafa5b9612c42aebaf91750427ae8268a"
+          "sha256": "ad701a11da26ea45e3661d8d90c7223c414e80ced95a5b5200037b0318f18d31"
         },
         {
           "path": "references/unsupported-requirements.md",
@@ -429,7 +429,7 @@
         {
           "path": "SKILL.md",
           "bytes": 9834,
-          "sha256": "3740fb00d33211669e63e5fdc1b9f7b46ce76079e7bc7ac0aca056431e3b2b5f"
+          "sha256": "98346bff57ed170f72838b796652b93a3ec349ea82b931f764262e76e79f8169"
         }
       ],
       "evaluations": {
@@ -472,7 +472,7 @@
       "version": "1.0",
       "description": "Design and implement a ProAppStore app's data layer — choose D1 versus KV, storage, counters or rooms, write additive migrations in migrations.json, define registered actions in mcp.json with declared typed parameters and the server-owned magic parameters, scope every statement to the caller, project or tenant in SQL, put write invariants and server-derived grants in the statement, use atomic batch actions, keep writes idempotent, and produce negative authorization tests, migration verification and deployment checks. Reviews schemas and manifests for cross-tenant access, guessed identifiers, replayable grants, unsafe writes and migration or action drift, citing the Application Standard's DATA clauses. Use when a user asks how to model tables, write a migration, add or fix a registered action, scope queries to a tenant, make a write safe under retry, or review the data access of an app on proappstore.online. Not for creating an app, overall architecture, authentication, or a full audit.",
       "license": "MIT",
-      "standard-version": "1.15",
+      "standard-version": "1.16",
       "issue": "proappstore-online/platform#175",
       "allowed-tools": [
         "whoami",
@@ -485,7 +485,7 @@
       ],
       "mutating": false,
       "bytes": 65305,
-      "digest": "6c654df1ba7af0e8c221fb685b1893af7ab94287b0ae8cbc8cfe1e5284db4e36",
+      "digest": "11dc9f8a95468b2d211844df60fedad23c86ec2418d0af93dea26f8cec0f6f95",
       "files": [
         {
           "path": "evals/cases.json",
@@ -530,7 +530,7 @@
         {
           "path": "references/output-template.md",
           "bytes": 2200,
-          "sha256": "231dfee6f59e3d911dbcf0a0e29201f7e36100c1cce2b78f8b6f6529a6dc4e7b"
+          "sha256": "5840ace36eef384435ea84656ba1085f5f1c412c067b9478d5b28357a6ee0c41"
         },
         {
           "path": "references/unsupported-requirements.md",
@@ -545,7 +545,7 @@
         {
           "path": "SKILL.md",
           "bytes": 10621,
-          "sha256": "58583900c13ff3fb62602556e2a10fd591d10bdd91f375926b181200f9cf52e7"
+          "sha256": "aafcfb8f35961be0752aee3a58e10e46d23c0b8444fecd24c46144ce936af79a"
         }
       ],
       "evaluations": {
@@ -588,7 +588,7 @@
       "version": "1.0",
       "description": "Publish, deploy, verify and roll back a ProAppStore app through the supported path — check the preconditions and repository policy, run the canonical gates (frozen lockfile, typecheck, tests, pas check), inspect the migrations and registered actions the release will apply, preview consequential changes, deploy by pushing to main so the keyless OIDC workflow runs, monitor the deploy run and the live status, confirm the smoke or QA run, check the served build is not stale, capture the evidence bundle, and stop or roll back with a git revert on failure. Covers idempotent retry, partial-deployment recovery, migration failures and the final release report. Use when a user asks to publish, deploy, release, ship, verify a deploy of, or roll back a ProAppStore app on proappstore.online. Not for creating or provisioning a new app, designing its data or auth, or a full audit.",
       "license": "MIT",
-      "standard-version": "1.15",
+      "standard-version": "1.16",
       "issue": "proappstore-online/platform#174",
       "allowed-tools": [
         "whoami",
@@ -607,7 +607,7 @@
       ],
       "mutating": false,
       "bytes": 49564,
-      "digest": "1eab96d0f0043b9b2a33db5c5e1bf326589e84d2001b6d96ffa1bd4bbef0c14d",
+      "digest": "0e55d8b1624ef0fbbf00a1a7d5627db893cf1986c4b65ae70e047ae7630bfa25",
       "files": [
         {
           "path": "evals/cases.json",
@@ -662,7 +662,7 @@
         {
           "path": "SKILL.md",
           "bytes": 11974,
-          "sha256": "85eb08284e41810fe784e35319ecc16016f7de40b0bb45b64b604774d5d1f692"
+          "sha256": "caa3e2cd24b43d10949c9e6c3e30283d03c529d5a03127ac3626a52969a78688"
         }
       ],
       "evaluations": {
@@ -705,7 +705,7 @@
       "version": "1.1",
       "description": "Upgrade an existing ProAppStore app to the current SDK, template and Application Standard without overwriting its product code — inventory the app, compare its dependencies, configuration and workflows with the supported baseline (SDK and CLI versions, Node and pnpm, the approved template revision, the canonical deploy, CI and compliance workflows), find template drift, and prepare a staged upgrade plan covering the platform-cookie session migration, registered actions and migrations, the UI/PWA baseline, MCP tools, tests and rollback. Runs in dry-run report mode by default and in a bounded implementation mode that changes one stage at a time, preserves customer customisations, and requires explicit review before any destructive or broad rewrite. Use when a user asks to upgrade, update, modernise or re-align an existing app on proappstore.online with the latest SDK, template or standard. Not for creating a new app, a release, or a full audit.",
       "license": "MIT",
-      "standard-version": "1.15",
+      "standard-version": "1.16",
       "issue": "proappstore-online/platform#177",
       "allowed-tools": [
         "whoami",
@@ -721,7 +721,7 @@
       ],
       "mutating": false,
       "bytes": 56786,
-      "digest": "98a1b40dfaaaf9ebe7942f5d52a5e9f358f17bcd92339696134b842ae4122100",
+      "digest": "a49735ef2e9fd46aac3f117b10358880b585bbaea1eb0165faa80e7bdf6b63f5",
       "files": [
         {
           "path": "evals/cases.json",
@@ -751,7 +751,7 @@
         {
           "path": "references/decision-tables.md",
           "bytes": 11164,
-          "sha256": "0f3242e70f8c0a3664a1093e4f050f1cd4e77e800db62a265ed49ad418979884"
+          "sha256": "084eefc3a383da28f9d5c32176ef0ad3088e75437012ac96e9e3cb808bd1d561"
         },
         {
           "path": "references/negative-cases.md",
@@ -761,7 +761,7 @@
         {
           "path": "references/output-template.md",
           "bytes": 2631,
-          "sha256": "552af31ef59633c4478b0faf66c19c26801aeb6d7b5ad78812ffafddc47dd4ae"
+          "sha256": "007e6ff1544d211eb35856d20a6764ee56e7897b16b08a79171844e4c3cb3b2c"
         },
         {
           "path": "references/unsupported-requirements.md",
@@ -776,7 +776,7 @@
         {
           "path": "SKILL.md",
           "bytes": 10758,
-          "sha256": "0bdec8080f0f79d7f61f3fa6864a715ce0e6d59e0bc1a3084d42de73d57951c6"
+          "sha256": "612df7897d22178d5de68489055239a5af6ce799f79873fc6303fcf1db6b5ffb"
         }
       ],
       "evaluations": {

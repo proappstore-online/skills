@@ -7,7 +7,7 @@ metadata:
   author: proappstore-online
   version: "1.0"
   mcp-endpoint: https://mcp.proappstore.online/mcp
-  standard-version: "1.15"
+  standard-version: "1.16"
   issue: proappstore-online/platform#171
   triggers: choose, architecture, platform services, which ProAppStore service, structure a ProAppStore, D1, KV, storage, counters, rooms, port from Firebase
 allowed-tools: whoami sdk_reference recipe platform_guide list_templates app_info list_app_tools schema_status
@@ -46,7 +46,7 @@ not create, provision, deploy or audit anything; hand those off.
    server code — a gated prototype, never a default). Before citing a method, check it with
    `sdk_reference` (feature: `auth`, `kv`, `counters`, `rooms`, `proxy`,
    `db`, `storage`, `maps`, `ai`, `notifications`, `sms`, `billing`, `invites`, `roles`, `email`,
-   `account`, `actions`, `worker`, `other`, `tenant`, `hooks`, `ui`, `recipes`, `design_system`) or `recipe`. If a
+   `account`, `actions`, `worker`, `live_data`, `money`, `time_zones`, `other`, `tenant`, `hooks`, `ui`, `recipes`, `design_system`) or `recipe`. If a
    surface is not there, say so — do not invent one.
 3. **Name the unsupported honestly.** Trusted server-side app code,
    server-authoritative realtime state, app-owned
