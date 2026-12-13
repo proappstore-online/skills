@@ -14,6 +14,17 @@ document → flattened row" decisions belong (see the
 [Schema](decision-tables.md#schema-migrationsjson) table for the shape a
 target table should already have).
 
+## D1 → rows: `pas data export <dir> [--dry-run]`
+
+Writes every table of an app to `<dir>/<table>.jsonl`, ready for the import below: a backup, or the data for a
+copy of the app. `<dir>` must be new or empty. It leaves out the platform's tables (`_pas_*`, `_migrations`),
+search indexes and uploaded files. It reads through the app's data worker, so it needs the `developer` team
+role or higher. It is not a snapshot: rows written while it runs may be missing. The files hold people's
+data: never commit them.
+
+To fill a copy, deploy the copy first, so that its tables exist, and then import. Triggers run on import, as
+on any insert. The import refuses tables without a primary key, and does not take binary values.
+
 ## Rows → D1: `pas data import <dir> [--dry-run]`
 
 One file per table in `<dir>`:
@@ -21,8 +32,9 @@ One file per table in `<dir>`:
 - `<table>.json` — a JSON array of row objects.
 - `<table>.jsonl` — one JSON object per line (blank lines skipped).
 
-The table name is the file name without its extension. The CLI posts every
-table's rows in one call to `POST /v1/apps/:appId/data/import`
+The table name is the file name without its extension. A table comes after the
+tables it refers to. The CLI posts the rows in one call, or in several when a
+table has more than 5000 rows (all are checked before the first is written), to `POST /v1/apps/:appId/data/import`
 (`routes/data-import.ts`), which, before writing anything:
 
 1. Reads the table's LIVE schema (`PRAGMA table_info`, the same live-schema
