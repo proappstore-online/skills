@@ -41,12 +41,12 @@ not create, provision, deploy or audit anything; hand those off.
    `app.auth`, `app.actions`, `app.db` (and `app.db.tenant()`), `app.kv`,
    `app.counters`, `app.storage`, `app.account` (per-app account deletion), `app.rooms`, `app.video` (live audio/video on the SFU, admitted by the same `rooms` rule; optional `publish` action), `app.roles`, `app.invites`, `app.referrals` (captures a `?ref=` promoter link across sign-in; automatic),
    `app.proxy`, `app.ai`, `app.maps`, `app.notifications`, `app.email`,
-   `app.sms`, `app.webhooks`, `app.subscription`, `app.billing` (what the app itself sells, #509), `app.license`,
+   `app.sms`, `app.webhooks`, `app.billing` (what the app itself sells, #509), `app.subscription` (retired: never use it), `app.license`,
    `app.usage`, `app.logs`, `app.tokens`, and `app.worker` (the app's own
    server code — a gated prototype, never a default). Before citing a method, check it with
    `sdk_reference` (feature: `auth`, `kv`, `counters`, `rooms`, `proxy`,
-   `db`, `storage`, `maps`, `ai`, `notifications`, `sms`, `subscription`,
-   `tenant`, `hooks`, `ui`, `recipes`, `design_system`) or `recipe`. If a
+   `db`, `storage`, `maps`, `ai`, `notifications`, `sms`, `billing`, `invites`, `roles`, `email`,
+   `account`, `actions`, `worker`, `other`, `tenant`, `hooks`, `ui`, `recipes`, `design_system`) or `recipe`. If a
    surface is not there, say so — do not invent one.
 3. **Name the unsupported honestly.** Trusted server-side app code,
    server-authoritative realtime state, app-owned
@@ -115,7 +115,7 @@ For each recommended module, confirm the methods you will mention exist:
 pattern (real names: `crud-list`, `form-create`, `data-table`,
 `search-filter`, `modal`, `tabs`, `icons`, `kv-preferences`,
 `file-upload`, `realtime-chat`, `roles-rbac`, `ai-chat`, `map-embed`,
-`maps-autocomplete`, `notifications`, `email-send`, `stripe-paywall`).
+`maps-autocomplete`, `notifications`, `email-send`, `sell-a-plan`).
 If the app will be created next, `list_templates` shows the approved scaffold
 and its known deviations.
 

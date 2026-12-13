@@ -150,8 +150,8 @@
         "schema_status"
       ],
       "mutating": false,
-      "bytes": 46696,
-      "digest": "c80be9615163f445174797cd7a902bf0858170bf58a0a14cc88be2778cb6458b",
+      "bytes": 46817,
+      "digest": "c268d39cd324ea82018c5075f7c570996afa8d40e4e711140b1d987eb136a7fe",
       "files": [
         {
           "path": "evals/cases.json",
@@ -175,8 +175,8 @@
         },
         {
           "path": "references/decision-tables.md",
-          "bytes": 11074,
-          "sha256": "83d0fd37164b6e003212d1146b0c2f06b05a90cb0f3beef07e65f4270ae85d21"
+          "bytes": 11067,
+          "sha256": "4f2bf839664e0bcc842c6b6100af51c0e291e791348211832a6ff5fdce8e5dfa"
         },
         {
           "path": "references/negative-cases.md",
@@ -195,8 +195,8 @@
         },
         {
           "path": "references/unsupported-requirements.md",
-          "bytes": 4089,
-          "sha256": "a20dad05880b656785f7bab2d9d89155a07444a2ba09bc64fcf9946e028fe3a2"
+          "bytes": 4131,
+          "sha256": "f0607165e3a1ea20c6143a7bc12ba8d013ecddf006b2ced87419dce4b7e314c2"
         },
         {
           "path": "references/worked-examples.md",
@@ -205,8 +205,8 @@
         },
         {
           "path": "SKILL.md",
-          "bytes": 10207,
-          "sha256": "946ac2ce42e7650ed7585dc4d6265ee6ead0af16ad887d50083c9501436569ba"
+          "bytes": 10293,
+          "sha256": "736a0d4a18e6e8abc6ef9373de723e8980ba762ce03df83c717e8ba36da5ef41"
         }
       ],
       "evaluations": {
@@ -226,9 +226,9 @@
           "bundle_bytes": 49152
         },
         "actual": {
-          "skill_md_bytes": 10207,
-          "references_bytes": 27248,
-          "bundle_bytes": 46696
+          "skill_md_bytes": 10293,
+          "references_bytes": 27283,
+          "bundle_bytes": 46817
         },
         "properties": {
           "triggering": "test/skills-harness.test.ts",
