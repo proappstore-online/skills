@@ -16,7 +16,7 @@ Nothing here is re-implemented by the skill.
 | `reuse_existing_repo` | default `true` — reuse only when the caller owns the app or is an admin |
 | `skip_compliance` | admins only; leave unset |
 | `verify` | default `true`: repo, provision result, deploy status, host HEAD |
-| `dry_run` | returns the plan; no changes; allowed in read-only mode |
+| `dry_run` | returns the plan, starting with `- Owner: <login> (<provider>) …`; no changes; allowed in read-only mode |
 | `confirm` | required `true` for the live run; the tool refuses otherwise |
 
 What it does, in order: create the GitHub repo from the template

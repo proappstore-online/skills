@@ -269,8 +269,8 @@
         "scaffold_app"
       ],
       "mutating": true,
-      "bytes": 32029,
-      "digest": "183508d5b2b2b9912381b35718100a0fef4725b207ccb286cb335c8b064a375f",
+      "bytes": 32498,
+      "digest": "a70b4d7d27b7cfc07c73c3ad603ca9c8659dd7175bf9af1e309c3f4eb85a4c2a",
       "files": [
         {
           "path": "evals/cases.json",
@@ -294,8 +294,8 @@
         },
         {
           "path": "references/negative-cases.md",
-          "bytes": 2298,
-          "sha256": "cc23337d1117f5ddafb1b45306718d65efafed321d59f68ec1c13466b2b577c2"
+          "bytes": 2509,
+          "sha256": "991f7ab8e457b3caf99709dfacf617814077409b949dc62714f687cfdaa83b3d"
         },
         {
           "path": "references/output-template.md",
@@ -304,8 +304,8 @@
         },
         {
           "path": "references/provisioning-tools.md",
-          "bytes": 3506,
-          "sha256": "0e91daeeded0293b1848b3bb32dde337f309ff0c75e06a6acc0edf427347ac75"
+          "bytes": 3557,
+          "sha256": "1471f6049a7c356b152530519bb35b74ab00c37106d0c4378afeacf3ad2dd513"
         },
         {
           "path": "references/verification-checklist.md",
@@ -314,8 +314,8 @@
         },
         {
           "path": "SKILL.md",
-          "bytes": 11263,
-          "sha256": "7084e8b52cc05d9e7aacd5ab097fa3ed9ca921a4e69183fdb363319ff32fe95d"
+          "bytes": 11470,
+          "sha256": "a37e4b0d9050b86eac4b78cbc9f24fb6a946e98e046eb4340678f39a756ba850"
         }
       ],
       "evaluations": {
@@ -338,9 +338,9 @@
           "bundle_bytes": 36864
         },
         "actual": {
-          "skill_md_bytes": 11263,
-          "references_bytes": 9512,
-          "bundle_bytes": 32029
+          "skill_md_bytes": 11470,
+          "references_bytes": 9774,
+          "bundle_bytes": 32498
         },
         "properties": {
           "triggering": "test/skills-harness.test.ts",

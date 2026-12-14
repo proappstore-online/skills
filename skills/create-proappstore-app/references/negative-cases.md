@@ -33,6 +33,10 @@ Repo exists, app record belongs to another account → `Error: <org>/<id> alread
 exists and its PAS app record is owned by another account.` → Blocker:
 **ownership**.
 
+## Provisioning started by another account
+Dry run → `! Owner: provisioning of "<id>" was started by a different account…`
+→ Blocker: **ownership**. The user connects as that account or picks another id.
+
 ## Repo exists with foreign commits, no record
 `… has commits beyond the template scaffold …` → Blocker: **ownership**
 (platform admin decision).

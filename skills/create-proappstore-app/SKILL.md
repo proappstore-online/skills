@@ -92,7 +92,9 @@ https://docs.proappstore.online/templates/catalogue.json).
 
 Call `provision_pas_app` with `dry_run: true` and the gathered inputs
 (`app_id`, `name`, `description`, `private_repo`, `template_repo` only if not
-the default). Show the returned plan verbatim. It lists the template with its
+the default). Show the returned plan verbatim. Its first line names the account
+that will own the app; point it out, because the user's CLI may be signed in as
+another one. A `! Owner:` line is an **ownership** blocker. It lists the template with its
 status and reviewed commit, the repository to create, the deploy variables,
 the placeholder replacement, the `/v1/provision` call and the verification.
 If the plan shows `Refused:` (unknown template, bad id), fix the input and
@@ -153,7 +155,7 @@ makes later.
 | Class | Signal | What to say |
 |---|---|---|
 | **Credentials** | `authentication required`; read-only mode | The user must authenticate the MCP connection (or the operator must lift `MCP_READ_ONLY`). Deliver the plan meanwhile. |
-| **Ownership** | `owned by another account`, `commits beyond the template scaffold` | Needs the owning account or a platform admin. |
+| **Ownership** | `started by a different account`, `owned by another account`, `commits beyond the template scaffold` | Needs the owning account or a platform admin. |
 | **Template** | `Refused: unknown template`, `requires a platform admin session`, `must exist and be marked as a GitHub template` | Use an approved id; unknown ids need an admin override; a source repo not flagged as a GitHub template is a platform-side fix. |
 | **Compliance** | `compliance` step failed (412) | The repo failed a compliance rule; the detail names the rule and cites the standard clause. |
 | **Product decision** | missing name/id/category/visibility/data needs | Ask; do not invent. |
